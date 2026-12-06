@@ -5,6 +5,10 @@ NiopeAi trasforma un **obiettivo di business** (es. *"+30% di richieste di preve
 con bozze dei testi, automazioni email e ciclo settimanale di ottimizzazione.
 
 Funziona con **Claude Opus 5.5** (Anthropic). Questa è la **prima versione (MVP)**: crea il piano.
+Per preparare il piano consulta una **biblioteca di 20 competenze di marketing** (pubblicità, testi, offerte,
+misurazione, test A/B, concorrenti, contenuti, visibilità nelle AI...) tratte dalla raccolta open source
+[marketingskills](https://github.com/coreyhaines31/marketingskills) di Corey Haines (licenza MIT) e adattate alle PMI
+italiane: vedi [competenze/README.md](competenze/README.md).
 Le fasi successive (pubblicare, inviare email, gestire gli annunci, misurare) sono descritte in
 [docs/architettura.md](docs/architettura.md).
 
@@ -60,8 +64,10 @@ Dopo qualche minuto trovi nella cartella `piani/`:
 | Cartella / file | Cosa contiene |
 |---|---|
 | `web/` | Il sito web multi-cliente (Next.js + Supabase) |
+| `competenze/` | La biblioteca di 20 competenze di marketing che l'agente consulta (vedi [competenze/README.md](competenze/README.md)) |
 | `docs/architettura.md` | Come funziona il Super Agente completo, moduli, app necessarie, modello multi-cliente |
 | `niope/agente.py` | Il "cervello": istruzioni per Claude e chiamata all'API |
+| `niope/competenze.py` | Come l'agente sceglie e legge le competenze della biblioteca |
 | `niope/schemas.py` | La forma del profilo azienda e del piano |
 | `niope/report.py` | Trasforma il piano in un documento leggibile |
 | `esempi/` | Profilo azienda d'esempio |
@@ -70,4 +76,5 @@ Dopo qualche minuto trovi nella cartella `piani/`:
 ## Costi
 
 Ogni piano usa la Claude API a consumo (modello Opus 5.5: 4 $ per milione di token in entrata e 20 $ per milione in uscita; un token è circa una parte di parola).
-Un piano costa indicativamente pochi decimi di dollaro.
+Un piano costa indicativamente pochi decimi di dollaro. Le competenze della biblioteca aggiungono la lettura delle guide
+scelte (di solito 3-6, circa 15-40 mila token in entrata in più, quindi indicativamente 0,10-0,25 $ in più a piano).

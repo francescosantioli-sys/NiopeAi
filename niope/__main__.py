@@ -27,9 +27,10 @@ def main() -> int:
 
     profilo = ProfiloAzienda.model_validate(json.loads(a.profilo.read_text(encoding="utf-8")))
     print(f"NiopeAi sta preparando il piano per {profilo.nome}… (può richiedere qualche minuto)")
+    lette: list[str] = []
 
     try:
-        piano = crea_piano(a.obiettivo, profilo)
+        piano = crea_piano(a.obiettivo, profilo, competenze_lette=lette)
     except anthropic.AuthenticationError:
         print("Chiave API mancante o non valida. Vedi il README, sezione 'Avvio'.", file=sys.stderr)
         return 1
@@ -47,6 +48,7 @@ def main() -> int:
     base = a.cartella / re.sub(r"[^a-z0-9]+", "-", profilo.nome.lower()).strip("-")
     base.with_suffix(".json").write_text(piano.model_dump_json(indent=2), encoding="utf-8")
     base.with_suffix(".md").write_text(piano_in_markdown(piano, profilo), encoding="utf-8")
+    print("Competenze consultate: " + (", ".join(lette) or "nessuna"))
     print(f"Fatto! Piano salvato in {base}.md (leggibile) e {base}.json (per altre app).")
     return 0
 
