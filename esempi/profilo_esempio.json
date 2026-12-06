@@ -1,0 +1,14 @@
+{
+  "nome": "Serramenti Rossi Srl",
+  "settore": "Produzione e installazione serramenti",
+  "descrizione": "Azienda familiare che produce e installa finestre in PVC e alluminio, porte blindate e zanzariere per privati e imprese edili.",
+  "prodotti_servizi": ["Finestre in PVC", "Finestre in alluminio", "Porte blindate", "Sopralluogo e preventivo gratuito"],
+  "clienti_ideali": "Proprietari di casa 35-65 anni che ristrutturano o vogliono risparmiare energia; piccole imprese edili della zona.",
+  "zona_geografica": "Provincia di Bergamo e Brescia",
+  "tono_di_voce": "affidabile, concreto, vicino alle persone",
+  "concorrenti": ["Grandi catene di serramenti", "Artigiani locali"],
+  "budget_mensile_eur": 2000,
+  "canali_attivi": ["sito web", "pagina Facebook poco aggiornata", "scheda Google"],
+  "sito_web": "https://www.esempio-serramenti.it",
+  "note": "Le richieste di preventivo arrivano soprattutto in primavera e autunno."
+}
