@@ -8,6 +8,10 @@ Funziona con **Claude Opus 5.5** (Anthropic). Questa è la **prima versione (MVP
 Le fasi successive (pubblicare, inviare email, gestire gli annunci, misurare) sono descritte in
 [docs/architettura.md](docs/architettura.md).
 
+> **Versione web (SaaS):** nella cartella [`web/`](web/) c'è il sito dove ogni azienda si registra, compila il profilo,
+> dà un obiettivo e riceve il piano. La guida per metterlo online (Supabase, Claude API, Vercel) è in
+> [web/README.md](web/README.md). Il programma Python qui sotto resta utile per provare l'agente dal computer.
+
 ---
 
 ## Avvio (passo passo)
@@ -55,6 +59,7 @@ Dopo qualche minuto trovi nella cartella `piani/`:
 
 | Cartella / file | Cosa contiene |
 |---|---|
+| `web/` | Il sito web multi-cliente (Next.js + Supabase) |
 | `docs/architettura.md` | Come funziona il Super Agente completo, moduli, app necessarie, modello multi-cliente |
 | `niope/agente.py` | Il "cervello": istruzioni per Claude e chiamata all'API |
 | `niope/schemas.py` | La forma del profilo azienda e del piano |
