@@ -1,0 +1,130 @@
+{
+  "fonte": {
+    "repository": "https://github.com/coreyhaines31/marketingskills",
+    "commit": "7f27586ad939437a79600c5643278073cdbc089d",
+    "licenza": "MIT, Copyright (c) 2025 Corey Haines (vedi LICENSE-marketingskills)"
+  },
+  "introduzione": "COMPETENZE SPECIALISTICHE\nHai a disposizione una biblioteca di guide professionali di marketing (in inglese, dalla raccolta open source\n\"marketingskills\" di Corey Haines, licenza MIT). L'elenco qui sotto dice a cosa serve ciascuna.\n\nCome usarle:\n- Prima di scrivere il piano, leggi con lo strumento leggi_competenza le guide utili per QUESTO obiettivo e QUESTA azienda\n  (di solito da 3 a 6). Se una guida rimanda a un file in references/ che ti serve davvero (es. limiti di caratteri degli\n  annunci, dimensione del campione per un test), leggilo con leggi_riferimento. Non leggere guide che non userai.\n- Le guide sono scritte per una conversazione: qui NON puoi fare domande. Dove una guida dice di chiedere dati o di leggere\n  altri file (es. product-marketing-context), usa il profilo azienda; se manca qualcosa fai un'ipotesi realistica e scrivila\n  nelle \"ipotesi\" o nelle azioni richieste al titolare.\n- Non hai accesso diretto agli account pubblicitari, di analisi o al sito: proponi, non dichiarare dati che non hai.\n- Adatta tutto al mercato italiano e alle piccole e medie imprese, seguendo le \"Note per l'Italia\" che accompagnano ogni guida.\n- Il piano resta in italiano semplice e nel formato richiesto: le guide servono a decidere meglio, non a cambiare formato.\n",
+  "competenze": [
+    {
+      "id": "analytics",
+      "nome": "Misurazione e tracciamento",
+      "descrizione": "Cosa misurare e come: piano di tracciamento, GA4, Google Tag Manager, UTM, metriche calcolate bene. Utile in quasi ogni piano per definire KPI e fonti dati.",
+      "note_italia": "GA4 con Google Consent Mode v2 e banner cookie conforme a GDPR e linee guida del Garante Privacy (niente tracciamento prima del consenso). Nomi di eventi e UTM in inglese minuscolo con underscore, spiegazioni al titolare in italiano. Fonti dati disponibili: GA4, Search Console e piattaforme ads via Supermetrics; email e moduli via Brevo, Tally o Jotform."
+    },
+    {
+      "id": "conversion-tracking",
+      "nome": "Tracciamento delle conversioni",
+      "descrizione": "Far arrivare a Google Ads, Meta, GA4, LinkedIn e TikTok le conversioni giuste (moduli, telefonate, prenotazioni): pixel, API di conversione, conversioni avanzate, import offline. Utile quando il piano prevede pubblicità.",
+      "note_italia": "Serve il consenso dell'utente (GDPR, Consent Mode v2) prima di attivare pixel e tag. Per molte PMI italiane le conversioni vere sono telefonate, WhatsApp e richieste di preventivo: tracciale (clic su telefono/WhatsApp, pagina di ringraziamento dei moduli Tally o Jotform). Indica chi deve fare l'installazione e mettilo tra le azioni richieste al titolare."
+    },
+    {
+      "id": "attribution",
+      "nome": "Attribuzione",
+      "descrizione": "Capire quali canali portano davvero clienti e fatturato, quali numeri fidarsi, come trattare passaparola e canali difficili da misurare.",
+      "note_italia": "Per le PMI italiane passaparola, telefono e negozio fisico pesano molto: proponi metodi semplici (domanda 'come ci hai conosciuto?' nel modulo o al telefono, codici sconto per canale, UTM) prima di modelli complessi."
+    },
+    {
+      "id": "ab-testing",
+      "nome": "Test A/B",
+      "descrizione": "Progettare e leggere test A/B: ipotesi, dimensione del campione, durata, quando fermarsi, chi ha vinto.",
+      "note_italia": "Le PMI hanno pochi volumi: verifica che il traffico basti e, se non basta, proponi test su differenze grandi (offerta, messaggio principale) o confronti prima/dopo dichiarati come tali. Metti i test nel ciclo di ottimizzazione con ipotesi, metrica, durata e criterio di decisione."
+    },
+    {
+      "id": "ads",
+      "nome": "Pubblicità a pagamento",
+      "descrizione": "Pianificare e gestire Google Ads, Meta (Facebook e Instagram) e LinkedIn Ads: se conviene, quale canale, come dividere il budget, struttura delle campagne, cosa fare se il costo per contatto sale.",
+      "note_italia": "Con meno di circa 1.000 euro al mese concentra la spesa su uno o due canali e una sola campagna per obiettivo. Usa il targeting geografico della zona servita. Regole italiane e UE: Codice di autodisciplina IAP, niente promesse ingannevoli, dicitura di sponsorizzazione con influencer, categorie speciali Meta per credito, lavoro e immobili. Ogni spesa resta da approvare dal titolare; CPC e CPA stimati vanno dichiarati come ipotesi."
+    },
+    {
+      "id": "ad-creative",
+      "nome": "Creatività degli annunci",
+      "descrizione": "Scrivere e valutare gli annunci: titoli, testi, varianti, ganci e angolazioni per Google, Meta, LinkedIn e TikTok; nuove idee quando gli annunci si stancano.",
+      "note_italia": "Scrivi in italiano naturale, nel tono di voce del cliente, senza calchi dall'inglese. L'italiano è più lungo dell'inglese: rispetta i limiti di caratteri delle piattaforme sul testo italiano (es. titoli Google Ads 30 caratteri, descrizioni 90). Usa 'tu' o 'lei' coerentemente con il tono. Prepara brief grafici utilizzabili in Canva."
+    },
+    {
+      "id": "copywriting",
+      "nome": "Testi delle pagine",
+      "descrizione": "Scrivere o riscrivere i testi di home page, pagine di atterraggio, prezzi e servizi; scegliere il titolo e la promessa principale.",
+      "note_italia": "Testi in italiano chiaro e concreto, con prove locali (anni di attività, zona, recensioni, certificazioni). Evita superlativi vuoti e anglicismi inutili. Se il cliente ha un sito, proponi le modifiche più importanti come bozze."
+    },
+    {
+      "id": "copy-editing",
+      "nome": "Revisione dei testi",
+      "descrizione": "Rivedere, accorciare e correggere testi esistenti senza riscriverli da capo; togliere le frasi che sembrano scritte da un'AI.",
+      "note_italia": "Applica le stesse regole all'italiano: niente formule tipo 'non è solo X, è Y', niente elenchi di tre aggettivi, frasi brevi, verbi attivi, punteggiatura italiana corretta."
+    },
+    {
+      "id": "cro",
+      "nome": "Ottimizzazione delle conversioni",
+      "descrizione": "Avere più contatti o vendite da una pagina o da un modulo: cosa cambiare per primo, quali campi togliere o aggiungere.",
+      "note_italia": "Per le PMI italiane aiutano molto: numero di telefono e pulsante WhatsApp ben visibili, recensioni Google, foto reali di lavori e persone, moduli brevi (Tally o Jotform), informativa privacy chiara accanto al modulo."
+    },
+    {
+      "id": "offers",
+      "nome": "Offerta",
+      "descrizione": "Progettare o migliorare l'offerta: cosa includere, bonus, garanzie, urgenza onesta, pagamenti a rate, vendite aggiuntive.",
+      "note_italia": "Rispetta il Codice del Consumo: niente falsa scarsità o scadenze finte, prezzi barrati solo se veri (regola del prezzo più basso degli ultimi 30 giorni per gli sconti), garanzie scritte chiaramente. Valuta incentivi e detrazioni fiscali del settore solo come ipotesi da verificare."
+    },
+    {
+      "id": "customer-research",
+      "nome": "Ricerca sui clienti",
+      "descrizione": "Capire i clienti: interviste, sondaggi, recensioni, linguaggio dei clienti, profili tipo; cosa si può concludere e cosa chiedere dopo.",
+      "note_italia": "Fonti pratiche per una PMI italiana: recensioni Google e dei portali di settore, domande ricevute su WhatsApp ed email, brevi sondaggi con Tally o Jotform inviati con Brevo (con consenso). Usa le parole dei clienti nei messaggi."
+    },
+    {
+      "id": "competitor-profiling",
+      "nome": "Analisi dei concorrenti",
+      "descrizione": "Studiare i concorrenti: posizionamento, prezzi, servizi, recensioni, cosa stanno facendo, e quali conclusioni sono giuste.",
+      "note_italia": "Parti dai concorrenti indicati nel profilo. Non hai accesso al web: indica cosa andrebbe verificato (sito, scheda Google, recensioni, annunci attivi nella Libreria inserzioni di Meta) e mettilo tra le azioni o nelle ipotesi."
+    },
+    {
+      "id": "competitors",
+      "nome": "Pagine di confronto",
+      "descrizione": "Pagine 'noi contro X' e 'alternative a X': formati e cosa si può dire in modo corretto di un concorrente.",
+      "note_italia": "In Italia la pubblicità comparativa è ammessa solo se veritiera, verificabile e non denigratoria (D.Lgs. 145/2007): confronta caratteristiche oggettive e cita le fonti con data."
+    },
+    {
+      "id": "content-strategy",
+      "nome": "Strategia dei contenuti",
+      "descrizione": "Pianificare i contenuti: argomenti prioritari, calendario editoriale, contenuti legati a clienti e ricerche, perché i post non portano clienti.",
+      "note_italia": "Argomenti dalle domande reali dei clienti italiani e dalle ricerche locali. Formati adatti alle PMI: post e reel sui lavori fatti, guide e domande frequenti sul sito, newsletter con Brevo. Il calendario del piano deve essere sostenibile per il tempo del titolare."
+    },
+    {
+      "id": "ai-seo",
+      "nome": "Visibilità nelle risposte delle AI",
+      "descrizione": "Farsi citare e consigliare da ChatGPT, Perplexity, Gemini e dalle risposte AI di Google; quali contenuti vengono citati.",
+      "note_italia": "Lavora sulle domande in italiano che i clienti della zona fanno davvero (anche 'vicino a me' e con il nome della città). Per le attività locali contano la Scheda Google con recensioni aggiornate e dati coerenti (nome, indirizzo, telefono) su sito, directory italiane e social."
+    },
+    {
+      "id": "aso",
+      "nome": "Ottimizzazione negli app store",
+      "descrizione": "Migliorare la scheda di un'app su App Store e Google Play: titolo, parole chiave, screenshot, valutazioni. Usala solo se l'azienda ha un'app.",
+      "note_italia": "Ottimizza per lo store italiano: titolo, sottotitolo, parole chiave e screenshot in italiano. Nelle ricerche italiane negli store si usano spesso parole inglesi: valuta entrambe."
+    },
+    {
+      "id": "cold-email",
+      "nome": "Email a freddo B2B",
+      "descrizione": "Scrivere e gestire contatti commerciali a freddo verso aziende: email, follow-up, domini di invio, consegnabilità, LinkedIn.",
+      "note_italia": "In Italia le email a freddo a indirizzi aziendali sono possibili solo con cautela (GDPR, legittimo interesse documentato, indirizzi di ruolo, opposizione facile in ogni email); mai verso privati senza consenso. Non usare Brevo per liste non consensuali: proponi un dominio di invio separato e volumi bassi, e segnala il rischio al titolare."
+    },
+    {
+      "id": "co-marketing",
+      "nome": "Marketing in collaborazione",
+      "descrizione": "Trovare partner e fare campagne insieme: promozioni incrociate, contenuti in co-branding, eventi e webinar comuni.",
+      "note_italia": "Per le PMI italiane funzionano bene partner locali complementari (es. serramentista con architetti e imprese edili), associazioni di categoria, eventi sul territorio. Lo scambio di contatti tra partner richiede il consenso degli interessati."
+    },
+    {
+      "id": "community-marketing",
+      "nome": "Community",
+      "descrizione": "Costruire e far crescere una community online: se conviene, dove ospitarla, come farla partecipare.",
+      "note_italia": "In Italia gruppi WhatsApp, canali WhatsApp/Telegram, gruppi Facebook e eventi dal vivo sono spesso più adatti di Discord o Slack. Valuta il tempo che il titolare può dedicarci."
+    },
+    {
+      "id": "churn-prevention",
+      "nome": "Ridurre gli abbandoni dei clienti",
+      "descrizione": "Ridurre le disdette: percorsi di cancellazione, sondaggi di uscita, offerte per restare, pagamenti falliti. Utile per abbonamenti e servizi ricorrenti.",
+      "note_italia": "Rispetta le regole italiane ed europee sul recesso: disdire deve essere semplice quanto iscriversi. Per le PMI con clienti ricorrenti (palestre, manutenzioni, software) usa email e SMS automatici con Brevo."
+    }
+  ]
+}

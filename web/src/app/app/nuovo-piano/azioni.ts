@@ -53,7 +53,7 @@ export async function avviaPiano(_: StatoNuovoPiano, form: FormData): Promise<St
   after(async () => {
     const admin = createSecretClient();
     try {
-      const contenuto = await creaPiano(obiettivo, {
+      const { piano: contenuto, competenzeLette } = await creaPiano(obiettivo, {
         nome: profilo.nome,
         settore: profilo.settore,
         descrizione: profilo.descrizione,
@@ -67,6 +67,7 @@ export async function avviaPiano(_: StatoNuovoPiano, form: FormData): Promise<St
         sito_web: profilo.sito_web,
         note: profilo.note,
       });
+      console.info("Piano", piano.id, "competenze consultate:", competenzeLette.join(", ") || "nessuna");
       await admin.from("piani").update({ stato: "pronto", contenuto }).eq("id", piano.id).eq("user_id", userId);
     } catch (e) {
       console.error("Errore nella creazione del piano", piano.id, e);
