@@ -36,7 +36,11 @@ export default async function Cruscotto() {
       ) : (
         <ul className="mt-8 space-y-3">
           {piani.map((p) => {
-            const stato = pianoBloccato(p) ? "errore" : p.stato;
+            const stato = pianoBloccato(p)
+              ? "errore"
+              : p.stato === "pronto" && p.revisione_stato !== "nessuna"
+                ? p.revisione_stato
+                : p.stato;
             return (
               <li key={p.id}>
                 <Link href={`/app/piani/${p.id}`} className="scheda flex items-center justify-between gap-4 hover:border-indigo-300">
@@ -60,6 +64,9 @@ function Etichetta({ stato }: { stato: string }) {
     pronto: ["Pronto", "bg-green-100 text-green-800"],
     in_preparazione: ["In preparazione…", "bg-amber-100 text-amber-800"],
     errore: ["Non riuscito", "bg-red-100 text-red-700"],
+    richiesta: ["In revisione", "bg-amber-100 text-amber-800"],
+    approvato: ["Approvato dal consulente", "bg-green-100 text-green-800"],
+    modifiche: ["Modifiche richieste", "bg-red-100 text-red-700"],
   };
   const [testo, classe] = stili[stato] ?? stili.errore;
   return <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${classe}`}>{testo}</span>;

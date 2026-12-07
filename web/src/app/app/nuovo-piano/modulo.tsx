@@ -10,11 +10,25 @@ const ESEMPI = [
   "Riattivare i clienti che non comprano da più di un anno",
 ];
 
-export function ModuloObiettivo({ nomeAzienda }: { nomeAzienda: string }) {
+export function ModuloObiettivo({
+  nomeAzienda,
+  strategia,
+}: {
+  nomeAzienda: string;
+  strategia: { id: string; consulente: string | null } | null;
+}) {
   const [stato, azione, inCorso] = useActionState<StatoNuovoPiano, FormData>(avviaPiano, {});
 
   return (
     <Modulo azione={azione} className="scheda mt-6 space-y-4">
+      {strategia && (
+        <label className="flex items-start gap-2 text-sm text-slate-700">
+          <input type="checkbox" name="consulenza_id" value={strategia.id} defaultChecked className="mt-1" />
+          <span>
+            Parti dalla strategia scritta da <b>{strategia.consulente || "il tuo consulente"}</b> (consigliato)
+          </span>
+        </label>
+      )}
       <div>
         <label htmlFor="obiettivo" className="etichetta">Obiettivo per {nomeAzienda}</label>
         <textarea

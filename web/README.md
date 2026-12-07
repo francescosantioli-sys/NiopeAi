@@ -12,6 +12,10 @@ social, email) e pagamenti con Stripe arriveranno nelle tappe successive.
   e la pagina si aggiorna da sola quando è pronto.
 - **Visualizzazione del piano**: sintesi, obiettivo SMART, pubblico, canali e budget, KPI, calendario di 4 settimane
   con le bozze, automazioni, controlli settimanali, cosa serve dal titolare, rischi. Si può stampare o salvare in PDF.
+- **Consulenza strategica umana**: il cliente prenota un incontro con un consulente del team (pagina
+  *Consulenza strategica*). Il consulente, dall'*Area consulenti*, fissa la data e scrive la strategia su misura;
+  da quel momento ogni nuovo piano parte da quella strategia. Il cliente può anche chiedere al consulente di rivedere
+  un piano: il consulente lo approva o scrive le note, e l'agente prepara una nuova versione che le applica.
 - **Dati separati per cliente**: il database impedisce a un'azienda di vedere i dati di un'altra.
 - **Protezione dei costi**: un piano alla volta e massimo 5 piani al giorno per cliente (modificabile).
 
@@ -60,6 +64,8 @@ Ci vogliono circa 30 minuti. Non serve installare niente sul computer: si fa tut
    | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | la Publishable key di Supabase |
    | `SUPABASE_SECRET_KEY` | la Secret key di Supabase |
    | `ANTHROPIC_API_KEY` | la chiave Claude creata al passo 2 |
+   | `CONSULENTI_EMAIL` | le email dei consulenti del team, separate da virgole (vedranno l'Area consulenti) |
+   | `NEXT_PUBLIC_LINK_PRENOTAZIONE` | facoltativo: il link della tua pagina di prenotazione appuntamenti di Google Calendar |
 
 5. Clicca **Deploy**. Dopo 1-2 minuti Vercel ti dà l'indirizzo del sito, per esempio `https://niopeai.vercel.app`.
 6. Torna in **Settings → Environment Variables**, aggiungi `NEXT_PUBLIC_SITE_URL` con quell'indirizzo,
@@ -95,11 +101,16 @@ poi `npx supabase start`. Controlli: `npm run lint` e `npm run build`.
 | `src/app/accedi/` | Registrazione e accesso |
 | `src/app/app/profilo/` | Profilo azienda |
 | `src/app/app/nuovo-piano/` | Obiettivo e avvio dell'agente (il piano si prepara in background) |
-| `src/app/app/piani/[id]/` | Visualizzazione del piano |
+| `src/app/app/piani/[id]/` | Visualizzazione del piano e richiesta di revisione al consulente |
+| `src/app/app/consulenza/` | Richiesta della consulenza strategica e strategia consegnata |
+| `src/app/app/team/` | Area consulenti: strategie su misura e revisione dei piani (solo `CONSULENTI_EMAIL`) |
 | `src/lib/agente.ts` | Istruzioni e chiamata a Claude (le stesse del programma Python `niope/agente.py`) |
 | `src/lib/schema-piano.ts` | Struttura del piano (uguale a `niope/schemas.py`) |
 | `src/proxy.ts` | Rinnova la sessione e protegge l'area `/app` |
 | `supabase/schema.sql` | Tabelle e regole di separazione dei dati |
+
+Se il database era già stato creato con una versione precedente, basta incollare di nuovo **tutto**
+`supabase/schema.sql` nel SQL Editor e premere **Run**: aggiunge le parti nuove senza cancellare dati.
 
 ## Prossime tappe
 

@@ -2,6 +2,7 @@
 
 /* Le cartelle con parentesi quadre (es. piani/[id]) non vengono lette in automatico. */
 @source "./app/piani";
+@source "./app/team";
 
 :root {
   --background: #f8fafc;
