@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { richiediUtente } from "@/lib/dati";
+import { emailConsulenti, richiediUtente } from "@/lib/dati";
 
 export default async function LayoutArea({ children }: LayoutProps<"/app">) {
   const { email } = await richiediUtente();
+  const consulente = !!email && emailConsulenti().includes(email.toLowerCase());
 
   return (
     <div className="flex flex-1 flex-col">
@@ -12,7 +13,9 @@ export default async function LayoutArea({ children }: LayoutProps<"/app">) {
           <nav className="col-span-3 row-start-2 flex gap-5 overflow-x-auto text-sm font-medium whitespace-nowrap text-slate-600 sm:col-span-1 sm:row-start-1">
             <Link href="/app" className="hover:text-slate-900">I miei piani</Link>
             <Link href="/app/nuovo-piano" className="hover:text-slate-900">Nuovo piano</Link>
+            <Link href="/app/consulenza" className="hover:text-slate-900">Consulenza strategica</Link>
             <Link href="/app/profilo" className="hover:text-slate-900">Profilo azienda</Link>
+            {consulente && <Link href="/app/team" className="hover:text-slate-900">Area consulenti</Link>}
           </nav>
           <div className="col-start-3 flex items-center gap-3 text-sm text-slate-500">
             <span className="hidden md:inline">{email}</span>

@@ -1,12 +1,13 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { leggiAzienda } from "@/lib/dati";
+import { leggiAzienda, leggiStrategiaPronta } from "@/lib/dati";
 import { ModuloObiettivo } from "./modulo";
 
 // La preparazione del piano può richiedere qualche minuto.
 export const maxDuration = 300;
 
 export default async function NuovoPiano() {
-  const azienda = await leggiAzienda();
+  const [azienda, strategiaPronta] = await Promise.all([leggiAzienda(), leggiStrategiaPronta()]);
   if (!azienda) redirect("/app/profilo");
 
   return (
@@ -16,7 +17,16 @@ export default async function NuovoPiano() {
         Scrivi l&apos;obiettivo come lo diresti a un consulente. Se mancano numeri, l&apos;agente farà ipotesi
         realistiche e te le segnalerà.
       </p>
-      <ModuloObiettivo nomeAzienda={azienda.nome} />
+      {!strategiaPronta && (
+        <p className="mt-4 rounded-lg border-l-4 border-indigo-500 bg-indigo-50 p-3 text-sm text-slate-700">
+          Vuoi un piano costruito su una strategia pensata da una persona del nostro team?{" "}
+          <Link href="/app/consulenza" className="font-medium text-indigo-600">Prenota la consulenza strategica</Link>
+        </p>
+      )}
+      <ModuloObiettivo
+        nomeAzienda={azienda.nome}
+        strategia={strategiaPronta ? { id: strategiaPronta.id, consulente: strategiaPronta.consulente } : null}
+      />
     </div>
   );
 }

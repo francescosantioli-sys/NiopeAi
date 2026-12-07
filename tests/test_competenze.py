@@ -104,3 +104,12 @@ def test_giro_di_letture():
     assert risultati[0]["tool_use_id"] == "t1" and "# Paid Ads" in risultati[0]["content"]
     assert risultati[1]["is_error"] is True
     assert client.richieste[0]["tools"] == competenze.STRUMENTI
+
+
+def test_strategia_del_consulente_arriva_all_agente():
+    profilo = ProfiloAzienda.model_validate(json.loads((RADICE / "esempi" / "profilo_esempio.json").read_text()))
+    strategia = (RADICE / "esempi" / "strategia_esempio.md").read_text(encoding="utf-8")
+    client = _ClientFinto()
+    crea_piano("+30% di preventivi", profilo, client=client, strategia=strategia)
+    primo = client.richieste[0]["messages"][0]["content"]
+    assert "STRATEGIA DEL CONSULENTE NIOPEAI" in primo and "Niente sconti aggressivi" in primo

@@ -91,3 +91,62 @@ create trigger aziende_updated_at before update on public.aziende
 drop trigger if exists piani_updated_at on public.piani;
 create trigger piani_updated_at before update on public.piani
   for each row execute function public.tocca_updated_at();
+
+-- ---------------------------------------------------------------------------
+-- Consulenza strategica umana (aggiunta 2026-12)
+-- Prima un consulente del team NiopeAi scrive la strategia su misura,
+-- poi l'agente AI la mette in pratica e il consulente può rivedere i piani.
+-- Si può rieseguire tutto il file: le istruzioni qui sotto non cancellano dati.
+-- ---------------------------------------------------------------------------
+create table if not exists public.consulenze (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  stato text not null default 'richiesta'
+    check (stato in ('richiesta', 'fissata', 'pronta', 'annullata')),
+  argomento text not null,        -- su cosa vuole lavorare il cliente
+  preferenze text not null,       -- giorni/orari/modalità preferiti
+  telefono text,
+  consulente text,                -- nome del consulente (lo scrive il team)
+  data_incontro timestamptz,      -- lo scrive il team
+  strategia text,                 -- la strategia su misura (la scrive il team)
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists consulenze_user_created_idx on public.consulenze (user_id, created_at desc);
+
+alter table public.consulenze enable row level security;
+
+-- Il cliente vede le proprie consulenze e può solo crearne di nuove.
+-- Consulente, data e strategia li scrive solo il server (area consulenti, con la secret key).
+drop policy if exists "consulenze: lettura propria" on public.consulenze;
+create policy "consulenze: lettura propria" on public.consulenze
+  for select to authenticated using ((select auth.uid()) = user_id);
+
+drop policy if exists "consulenze: richiesta propria" on public.consulenze;
+create policy "consulenze: richiesta propria" on public.consulenze
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id and stato = 'richiesta' and strategia is null
+              and consulente is null and data_incontro is null);
+
+drop trigger if exists consulenze_updated_at on public.consulenze;
+create trigger consulenze_updated_at before update on public.consulenze
+  for each row execute function public.tocca_updated_at();
+
+-- Collegamento piano ↔ strategia e revisione del consulente.
+alter table public.piani add column if not exists consulenza_id uuid references public.consulenze (id) on delete set null;
+alter table public.piani add column if not exists versione_di uuid references public.piani (id) on delete set null;
+alter table public.piani add column if not exists revisione_stato text not null default 'nessuna';
+alter table public.piani add column if not exists revisione_nota text;
+alter table public.piani add column if not exists revisione_consulente text;
+
+alter table public.piani drop constraint if exists piani_revisione_stato_check;
+alter table public.piani add constraint piani_revisione_stato_check
+  check (revisione_stato in ('nessuna', 'richiesta', 'approvato', 'modifiche'));
+
+-- Il cliente crea piani solo "puliti": la revisione la gestisce il server.
+drop policy if exists "piani: inserimento proprio" on public.piani;
+create policy "piani: inserimento proprio" on public.piani
+  for insert to authenticated
+  with check ((select auth.uid()) = user_id and stato = 'in_preparazione' and contenuto is null
+              and revisione_stato = 'nessuna');
